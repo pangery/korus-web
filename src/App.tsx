@@ -1,24 +1,18 @@
 import { useState, useEffect } from 'react';
-import { useLenis } from './hooks/useLenis';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { DownloadModal } from './components/DownloadModal';
 import { SearchModal } from './components/SearchModal';
 import { PartnersMarquee } from './components/PartnersMarquee';
-import { Product3DViewer } from './components/Product3DViewer';
-import { B2BConfigurator } from './components/B2BConfigurator';
 
-// Data-driven Section Components
 import { Hero } from './components/sections/Hero';
-import { BentoGrid } from './components/sections/BentoGrid';
+import { ScrollStoryShowcase } from './components/sections/ScrollStoryShowcase';
 import { Services } from './components/sections/Services';
-import { Projects } from './components/sections/Projects';
-import { Industries } from './components/sections/Industries';
 import { Partners } from './components/sections/Partners';
-import { SavingsCalculator } from './components/sections/SavingsCalculator';
-import { Timeline } from './components/sections/Timeline';
-import { Career } from './components/sections/Career';
+import { Industries } from './components/sections/Industries';
 import { About } from './components/sections/About';
+import { KvalitaBezHranic } from './components/sections/KvalitaBezHranic';
+import { Career } from './components/sections/Career';
 import { Faq } from './components/sections/Faq';
 import { Contact } from './components/sections/Contact';
 
@@ -27,10 +21,6 @@ export function App() {
   const [isBrochureOpen, setIsBrochureOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
-  // Initialize smooth inertia scrolling
-  useLenis();
-
-  // Apply theme to document
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     if (theme === 'dark') {
@@ -40,16 +30,25 @@ export function App() {
     }
   }, [theme]);
 
-  // Global keyboard shortcut for search (Cmd+K / Ctrl+K)
+  // Global scroll-reveal choreography for all sections
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        setIsSearchOpen((prev) => !prev);
-      }
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    const sections = Array.from(document.querySelectorAll('.layered-sheet > section'));
+    if (!sections.length) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+    );
+
+    sections.forEach((sec) => observer.observe(sec));
+    return () => observer.disconnect();
   }, []);
 
   const toggleTheme = () => {
@@ -57,8 +56,7 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-[#0c0d10] text-slate-900 dark:text-zinc-100 transition-colors duration-200 font-sans selection:bg-[#ff5a1f] selection:text-white bg-grid-pattern">
-      {/* Top Floating Island Navigation with Search, Language Selector & Hotline */}
+    <div className="min-h-screen bg-[#f6f7f9] dark:bg-[#0f1115] text-gray-900 dark:text-zinc-100 font-sans transition-colors duration-200">
       <Navbar
         onOpenBrochure={() => setIsBrochureOpen(true)}
         onOpenSearch={() => setIsSearchOpen(true)}
@@ -66,76 +64,50 @@ export function App() {
         onToggleTheme={toggleTheme}
       />
 
-      {/* Main Content Sections with Layered Transitions */}
       <main className="relative">
-        {/* Layer 0: Sticky Pinned Hero Section (min-height: 100svh) */}
-        <section
-          id="hero"
-          className="sticky top-0 z-10 w-full min-h-[100svh] flex flex-col justify-center overflow-hidden bg-slate-50 dark:bg-[#0c0d10]"
-        >
+        {/* Layer 0: Sticky Hero with subtle depth recede animation */}
+        <section id="hero" className="sticky top-0 z-10 w-full bg-white dark:bg-[#171a21]">
           <Hero onOpenBrochure={() => setIsBrochureOpen(true)} />
         </section>
 
-        {/* Layer 1: Layered Content Sheet - Physical sheet sliding smoothly over Hero */}
-        <div className="layered-sheet relative z-20 transition-shadow">
-          {/* 1. Client Enterprise Logo Ribbon (Toyota, ČEZ, Amazon, Zentiva, etc.) */}
+        {/* Layer 1: Content sheet sliding smoothly over Hero, starting with running sponsor marquee */}
+        <div className="layered-sheet relative z-20">
+          {/* 1. Running Sponsor / Client Logo Marquee */}
           <PartnersMarquee />
 
-          {/* 2. Asymmetric Bento Grid Overview */}
-          <BentoGrid />
+          {/* 2. Scroll-Driven Sticky Showcase */}
+          <ScrollStoryShowcase />
 
-          {/* 3. Official 8 Core Services from korus.eu */}
+          {/* 3. Official KORUS Services from korus.eu */}
           <Services />
 
-          {/* 4. Inženýrská anatomie produktů (DYKENO® Carbon Shield) */}
-          <Product3DViewer />
-
-          {/* 5. Editorial Product Showcase & Catalog (DYKENO Divisions) */}
-          <Projects />
-
-          {/* 6. Complete Industry Matrix with Deep-Dive Norms Modal (10 Industrial Sectors) */}
-          <Industries />
-
-          {/* 7. Official B2B Partner Program & Full Náhradní plnění */}
+          {/* 4. B2B Partner Program & 100% Náhradní plnění */}
           <Partners />
 
-          {/* 8. Interactive B2B Poptávkový Konfigurátor Úspor a Vzorkování */}
-          <B2BConfigurator />
+          {/* 5. Industrial Sectors */}
+          <Industries />
 
-          {/* 9. Interactive B2B Savings Calculator */}
-          <SavingsCalculator />
-
-          {/* 10. 25-Year Vertical Timeline (1999–2024 Milestones) */}
-          <Timeline />
-
-          {/* 11. Career & Team Section (Authentic Stories & Benefits) */}
-          <Career />
-
-          {/* 12. Philosophy, Core Values, International Scope & EU Digital Project */}
+          {/* 6. About KORUS (25 let historie, ISO 9001, EKO-KOM) */}
           <About />
 
-          {/* 13. Frequently Asked Questions (FAQ) */}
+          {/* 7. Kvalita bez hranic – Animated World Map + Animated Growth Charts */}
+          <KvalitaBezHranic />
+
+          {/* 8. Career & Benefits from korus.eu */}
+          <Career />
+
+          {/* 9. FAQ */}
           <Faq />
 
-          {/* 14. Direct B2B Contact, Logistics Hub Podbořany & Billing Info */}
+          {/* 10. Contact & Logistics Hub Podbořany */}
           <Contact />
         </div>
       </main>
 
-      {/* Corporate Footer */}
       <Footer onOpenBrochure={() => setIsBrochureOpen(true)} />
 
-      {/* Presentation Brochure Modal */}
-      <DownloadModal
-        isOpen={isBrochureOpen}
-        onClose={() => setIsBrochureOpen(false)}
-      />
-
-      {/* Quick Search Modal (Cmd+K) */}
-      <SearchModal
-        isOpen={isSearchOpen}
-        onClose={() => setIsSearchOpen(false)}
-      />
+      <DownloadModal isOpen={isBrochureOpen} onClose={() => setIsBrochureOpen(false)} />
+      <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </div>
   );
 }

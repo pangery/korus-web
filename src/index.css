@@ -1,223 +1,91 @@
 @import "tailwindcss" source(none);
 @source "../index.html";
 @source "./**/*.{ts,tsx}";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    --brand-orange: #ff5a1f;
-    --brand-orange-hover: #e04b12;
-    --brand-orange-subtle: #fff7ed;
-    --brand-orange-border: #fed7aa;
-    --orange: #ff5a1f;
+    /* KORUS Brand & Upgates v34 Konverzní barva */
+    --brand-orange: #e64d12;
+    --brand-orange-hover: #c93f0b;
+    --brand-orange-subtle: #fff4ef;
+    --brand-orange-border: #fbd3c2;
 
-    --bg-page: #f8fafc;
+    --bg-page: #f6f7f9;
     --bg-surface: #ffffff;
-    --bg-surface-muted: #f1f5f9;
-    --border-subtle: #e2e8f0;
-    --border-hover: #cbd5e1;
+    --bg-surface-muted: #f0f2f5;
+    --border-subtle: #e2e5ea;
+    --border-strong: #cbd2db;
 
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
+    --text-primary: #111827;
+    --text-secondary: #374151;
+    --text-muted: #6b7280;
   }
 
   .dark {
-    --brand-orange: #ff5a1f;
-    --brand-orange-hover: #ff733b;
-    --brand-orange-subtle: rgba(255, 90, 31, 0.14);
-    --brand-orange-border: rgba(255, 90, 31, 0.35);
-    --orange: #ff5a1f;
+    --brand-orange: #f05a1f;
+    --brand-orange-hover: #ff6e35;
+    --brand-orange-subtle: rgba(240, 90, 31, 0.14);
+    --brand-orange-border: rgba(240, 90, 31, 0.35);
 
-    --bg-page: #0c0d10;
-    --bg-surface: #14161b;
-    --bg-surface-muted: #1c1e24;
-    --border-subtle: #272a33;
-    --border-hover: #3b3f4d;
+    --bg-page: #0f1115;
+    --bg-surface: #171a21;
+    --bg-surface-muted: #1f232c;
+    --border-subtle: #2a2f3a;
+    --border-strong: #3d4454;
 
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-primary: #f9fafb;
+    --text-secondary: #d1d5db;
+    --text-muted: #9ca3af;
   }
 }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
-.lenis.lenis-smooth [data-lenis-prevent] {
-  overscroll-behavior: contain;
-}
-
-.lenis.lenis-stopped {
-  overflow: hidden;
-}
-
-.lenis.lenis-smooth iframe {
-  pointer-events: none;
-}
-
-/* Typography Defaults */
-body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  color: var(--text-primary);
-  background-color: var(--bg-page);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-}
-
-/* Subtle Technical Dot Grid Pattern */
-.bg-grid-pattern {
-  background-size: 32px 32px;
-  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.06) 1px, transparent 1px);
-}
-
-.dark .bg-grid-pattern {
-  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
-}
-
-/* Modern Glass Panel */
-.glass-panel {
-  background: rgba(255, 255, 255, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(226, 232, 240, 0.85);
-}
-
-.dark .glass-panel {
-  background: rgba(18, 20, 25, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-/* Clean Modern Surface Card */
-.card-modern {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.03);
-}
-
-.card-modern:hover {
-  border-color: rgba(255, 90, 31, 0.38);
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, 0.08), 0 0 24px -4px rgba(255, 90, 31, 0.08);
-}
-
-.dark .card-modern:hover {
-  box-shadow: 0 16px 36px -8px rgba(0, 0, 0, 0.6), 0 0 28px -6px rgba(255, 90, 31, 0.16);
-}
-
-/* Clean Professional Surface Card */
-.card-clean {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 1.25rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.card-clean:hover {
-  border-color: var(--border-hover);
-}
-
-/* Tag / Chip Component */
-.chip-clean {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 0.25rem 0.6rem;
-  border-radius: 0.5rem;
-  background-color: var(--bg-surface-muted);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.75rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-}
-
-/* Custom Sleek Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(150, 150, 150, 0.25);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 90, 31, 0.55);
-}
-
-/* Smooth Scrolling & Navbar Offset */
 html {
   scroll-behavior: smooth;
 }
 
-#hero,
-#bento-prehled,
-#sluzby,
-#dykeno-showcase,
-#katalog,
-#odvetvi,
-#partneri,
-#konfigurator,
-#kariera,
-#casova-osa,
-#about,
-#faq,
-#kontakt,
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Accessible focus outlines (EAA 2025 compliance) */
+:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 2px;
+}
+
+/* Clean e-commerce card */
+.eshop-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.eshop-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06);
+}
+
+.dark .eshop-card:hover {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* Smooth anchor offset for sticky header */
 section[id] {
-  scroll-margin-top: 5.5rem;
+  scroll-margin-top: 7rem;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-16px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.animate-fade-in {
-  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.animate-slide-down {
-  animation: slideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
+/* Marquee for enterprise partners */
 @keyframes marquee {
   0% {
     transform: translateX(0%);
   }
-
   100% {
     transform: translateX(-50%);
   }
@@ -226,154 +94,117 @@ section[id] {
 .animate-marquee {
   display: flex;
   width: max-content;
-  animation: marquee 30s linear infinite;
+  animation: marquee 36s linear infinite;
 }
 
 .animate-marquee:hover {
   animation-play-state: paused;
 }
 
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-/* ==========================================================================
-   Layered Section Transitions (Inspired by Stanislav Škudrna)
-   ========================================================================== */
+.animate-fade-in {
+  animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 
-/* Hero Layer depth transition (recedes subtly as foreground sheet slides over) */
+@keyframes routeFlow {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.map-route-flow {
+  animation: routeFlow 1.6s linear infinite;
+}
+
+@keyframes nodePulse {
+  0%, 100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 0.2;
+  }
+}
+
+.map-node-pulse {
+  animation: nodePulse 2.2s ease-in-out infinite;
+}
+
+/* Global Scroll-Reveal Choreography */
+.layered-sheet > section {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.layered-sheet > section.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .layered-sheet > section {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Sticky Hero depth recede animation */
 .hero-pinned-content {
-  transform: scale(calc(1 - var(--hero-scroll, 0) * 0.05));
-  opacity: calc(1 - var(--hero-scroll, 0) * 0.45);
   transform-origin: center top;
   will-change: transform, opacity;
-  transition: transform 0.06s ease-out, opacity 0.06s ease-out;
 }
 
 @supports (animation-timeline: scroll()) {
   @keyframes hero-depth-recede {
     to {
-      transform: scale(0.95);
-      opacity: 0.55;
+      transform: scale(0.96);
+      opacity: 0.6;
     }
   }
 
   .hero-pinned-content {
     animation: hero-depth-recede linear both;
     animation-timeline: scroll();
-    animation-range: 0vh 100vh;
+    animation-range: 0vh 90vh;
   }
 }
 
-/* Physical Layer Sheet that slides upward over the Hero */
+/* Layered sheet sliding smoothly over Hero */
 .layered-sheet {
   position: relative;
   z-index: 20;
-  border-top-left-radius: 2rem;
-  border-top-right-radius: 2rem;
-  border-top: 1px solid rgba(226, 232, 240, 0.9);
-  box-shadow: 0 -25px 60px -15px rgba(0, 0, 0, 0.16);
+  border-top-left-radius: 1.75rem;
+  border-top-right-radius: 1.75rem;
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -20px 50px -15px rgba(0, 0, 0, 0.14);
   background-color: var(--bg-page);
-}
-
-@media (min-width: 640px) {
-  .layered-sheet {
-    border-top-left-radius: 2.75rem;
-    border-top-right-radius: 2.75rem;
-  }
-}
-
-@media (min-width: 1024px) {
-  .layered-sheet {
-    border-top-left-radius: 3.5rem;
-    border-top-right-radius: 3.5rem;
-  }
 }
 
 .dark .layered-sheet {
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 -30px 70px -15px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 -24px 60px -15px rgba(0, 0, 0, 0.65);
 }
 
-/* Layered Card Sections for subsequent stacking surfaces (e.g. Timeline, Contact) */
-.layered-card-section {
-  position: relative;
-  border-top-left-radius: 1.75rem;
-  border-top-right-radius: 1.75rem;
-  border-top: 1px solid var(--border-subtle);
-  box-shadow: 0 -20px 48px -12px rgba(0, 0, 0, 0.08);
-}
-
-@media (min-width: 640px) {
-  .layered-card-section {
-    border-top-left-radius: 2.5rem;
-    border-top-right-radius: 2.5rem;
-  }
-}
-
-.dark .layered-card-section {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 -24px 55px -15px rgba(0, 0, 0, 0.6);
-}
-
-/* ==========================================================================
-   Scroll-Driven Element Reveal Animations
-   ========================================================================== */
-
-[data-scroll-reveal] {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-[data-scroll-reveal].is-visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Staggered transition delays */
-[data-scroll-reveal][data-scroll-delay="50"] {
-  transition-delay: 50ms;
-}
-
-[data-scroll-reveal][data-scroll-delay="100"] {
-  transition-delay: 100ms;
-}
-
-[data-scroll-reveal][data-scroll-delay="150"] {
-  transition-delay: 150ms;
-}
-
-[data-scroll-reveal][data-scroll-delay="200"] {
-  transition-delay: 200ms;
-}
-
-[data-scroll-reveal][data-scroll-delay="250"] {
-  transition-delay: 250ms;
-}
-
-[data-scroll-reveal][data-scroll-delay="300"] {
-  transition-delay: 300ms;
-}
-
-[data-scroll-reveal][data-scroll-delay="350"] {
-  transition-delay: 350ms;
-}
-
-[data-scroll-reveal][data-scroll-delay="400"] {
-  transition-delay: 400ms;
-}
-
-[data-scroll-reveal][data-scroll-delay="500"] {
-  transition-delay: 500ms;
-}
-
-/* Accessibility: Strict Respect for prefers-reduced-motion */
 @media (prefers-reduced-motion: reduce) {
-  [data-scroll-reveal] {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
+  html {
+    scroll-behavior: auto;
   }
-
+  .animate-marquee {
+    animation: none;
+  }
   .hero-pinned-content {
     transform: none !important;
     opacity: 1 !important;

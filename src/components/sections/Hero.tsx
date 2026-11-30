@@ -1,292 +1,203 @@
 import React, { useState } from 'react';
-import { ArrowRight, Download, ShieldCheck, Truck, CheckCircle2 } from '../Icons';
+import { ArrowRight, Truck, ShieldCheck, CheckCircle2, Download } from '../Icons';
 
 export interface HeroProps {
   onOpenBrochure: () => void;
 }
 
+const SLIDES = [
+  {
+    id: 'dykeno-obuv',
+    badge: 'Novinka v katalogu',
+    title: 'Bezpečnostní obuv DYKENO® S3S',
+    description:
+      'Karbonová špička, kevlarová planžeta proti propichu a ESD certifikace. Skladem v Podbořanech s expedicí do 24 hodin.',
+    cta: 'Zobrazit obuv v katalogu',
+    href: '#katalog',
+    image: '/assets/worksafety-863x1024.jpg',
+    imageAlt: 'Bezpečnostní obuv DYKENO Work & Safety',
+  },
+  {
+    id: 'dykeno-odevy',
+    badge: 'Akce 3+1 na sady',
+    title: 'Pracovní oděvy DYKENO® Premium',
+    description:
+      '4-směrný stretch s výztuhami Cordura® 500D. Možnost zakázkového potisku nebo strojní výšivky firemního loga.',
+    cta: 'Prohlédnout pracovní oděvy',
+    href: '#katalog',
+    image: '/assets/dykeno_premium-863x1024.jpg',
+    imageAlt: 'Pracovní oděvy DYKENO Premium',
+  },
+  {
+    id: 'b2b-velkoobchod',
+    badge: 'Pro firmy a provozy',
+    title: 'B2B ceníky, faktura 14 dní a náhradní plnění',
+    description:
+      'Rychlá registrace přes IČO (ARES), individuální slevy napojené na ERP Vario a vyhledávání variant podle EAN kódů.',
+    cta: 'Zjistit podmínky B2B',
+    href: '#b2b-vyhody',
+    image: '/assets/tech-863x1024.jpg',
+    imageAlt: 'Ochranné rukavice DYKENO Tech pro průmysl',
+  },
+];
+
 export const Hero: React.FC<HeroProps> = ({ onOpenBrochure }) => {
-  const [activeSegment, setActiveSegment] = useState<'auto' | 'energy' | 'logistics'>('auto');
-
-  const segmentPreviews = {
-    auto: {
-      tag: 'Automotive standard',
-      rec: 'DYKENO ProGrip Cut 5 + ESD S3S Carbon',
-      metric: '-28 % roční spotřeba rukavic',
-      norm: 'ČSN EN 388 (4X43D) • EN ISO 20345',
-    },
-    energy: {
-      tag: 'Energetika & Utility',
-      rec: 'Nehořlavé oděvy s ochranou proti oblouku APC 2',
-      metric: '100% shoda s ČSN EN 61482',
-      norm: 'ČSN EN ISO 11612 • EN 1149-5',
-    },
-    logistics: {
-      tag: 'E-commerce & Logistika',
-      rec: 'DYKENO Air S1PS lehká obuv (410 g) + reflexní vesty',
-      metric: 'Prevence únavy při 20 000 krocích/směnu',
-      norm: 'ČSN EN ISO 20345:2022 SR FO',
-    },
-  };
-
-  const clients = [
-    { name: 'Toyota', plant: 'TPCA Kolín', dark: 'toyota-dark.png', light: 'toyota.png' },
-    { name: 'ČEZ', plant: 'Skupina ČEZ', dark: 'cez-dark.png', light: 'cez.png' },
-    { name: 'Amazon', plant: 'Fulfillment CZ', dark: 'amazon-dark.png', light: 'amazon.png' },
-    { name: 'Zentiva', plant: 'Závod Praha', dark: 'zentiva-dark.png', light: 'zentiva.png' },
-    { name: 'Witte', plant: 'Nejdek & Ostrov', dark: 'witte-dark.png', light: 'witte.png' },
-    { name: 'Koito', plant: 'Žatec Czech', dark: 'koito-dark.png', light: 'koito.png' },
-    { name: 'Gestamp', plant: 'Louny Lisovna', dark: 'gestamp-dark.png', light: 'gestamp.png' },
-    { name: 'Toyoda Gosei', plant: 'Klášterec n. O.', dark: 'toyoda-dark.png', light: 'toyoda.png' },
-  ];
+  const [activeSlide, setActiveSlide] = useState(0);
+  const slide = SLIDES[activeSlide];
 
   return (
-    <div className="hero-pinned-content relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-8 sm:pb-12 flex flex-col justify-center flex-1">
-      {/* Subtle Ambient Background Glow */}
-      <div className="absolute top-20 right-1/4 w-96 h-96 bg-[#ff5a1f]/[0.04] dark:bg-[#ff5a1f]/[0.08] rounded-full blur-3xl pointer-events-none -z-10" />
+    <div id="top" className="hero-pinned-content bg-white dark:bg-[#171a21] pt-20 sm:pt-24 pb-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {/* Upgates Designer 5.1 Homepage Layout: Main Carousel + 2 Side Promo Banners (§21.5) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Main Carousel (8 cols) */}
+          <div className="lg:col-span-8 relative rounded-lg overflow-hidden bg-gray-900 text-white min-h-[340px] sm:min-h-[380px] flex flex-col justify-between">
+            <img
+              src={slide.image}
+              alt={slide.imageAlt}
+              fetchPriority="high"
+              className="absolute inset-0 w-full h-full object-cover object-center opacity-45"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-gray-950/90 via-gray-950/65 to-transparent" />
 
-      {/* Main Hero Split */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center pb-8 lg:pb-10 border-b border-slate-200/80 dark:border-zinc-800/80">
-        {/* Left Column: Bold Editorial Typography */}
-        <div className="lg:col-span-7">
-          {/* Status Badge */}
-          <div
-            data-scroll-reveal
-            data-scroll-delay="50"
-            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800/80 text-[11px] font-semibold uppercase tracking-wider text-[#ff5a1f] mb-5"
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-[#ff5a1f] animate-pulse" />
-            <span>KORUS EU • 25 LET TRADICE V ČR (OD ROKU 1999)</span>
+            <div className="relative z-10 p-6 sm:p-10 max-w-xl my-auto">
+              <span className="inline-block px-2.5 py-1 rounded bg-[#e64d12] text-white text-xs font-semibold mb-3">
+                {slide.badge}
+              </span>
+              <h1 className="text-2xl sm:text-4xl font-bold tracking-tight text-white leading-tight mb-3">
+                {slide.title}
+              </h1>
+              <p className="text-sm sm:text-base text-gray-200 mb-6 leading-relaxed">
+                {slide.description}
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href={slide.href}
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-[#e64d12] hover:bg-[#c93f0b] text-white text-sm font-semibold transition-colors"
+                >
+                  <span>{slide.cta}</span>
+                  <ArrowRight className="w-4 h-4" />
+                </a>
+                <button
+                  type="button"
+                  onClick={onOpenBrochure}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-white/10 hover:bg-white/20 text-white text-sm font-medium border border-white/25 transition-colors cursor-pointer"
+                >
+                  <Download className="w-4 h-4" />
+                  <span>Katalog PDF</span>
+                </button>
+              </div>
+            </div>
+
+            {/* Slide Controls */}
+            <div className="relative z-10 px-6 sm:px-10 pb-4 flex items-center gap-2">
+              {SLIDES.map((s, idx) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  onClick={() => setActiveSlide(idx)}
+                  aria-label={`Zobrazit snímek ${idx + 1}: ${s.title}`}
+                  className={`h-2 rounded-full transition-all cursor-pointer ${
+                    idx === activeSlide ? 'w-8 bg-[#e64d12]' : 'w-2 bg-white/40 hover:bg-white/70'
+                  }`}
+                />
+              ))}
+            </div>
           </div>
 
-          <h1
-            data-scroll-reveal
-            data-scroll-delay="100"
-            className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.04] mb-5"
-          >
-            Bezpečnost.<br />
-            Efektivita.<br />
-            <span className="bg-gradient-to-r from-slate-900 via-slate-700 to-slate-400 dark:from-white dark:via-zinc-200 dark:to-zinc-500 bg-clip-text text-transparent">
-              Komfort při práci.
-            </span>
-          </h1>
-
-          <p
-            data-scroll-reveal
-            data-scroll-delay="150"
-            className="text-base sm:text-lg text-slate-600 dark:text-zinc-400 font-normal leading-relaxed mb-7 max-w-xl"
-          >
-            Čtvrtstoletí propojujeme ochranu lidského zdraví v průmyslu s maximálním ergonomickým pohodlím. Vlastní prémiová značka <strong className="text-slate-900 dark:text-white font-semibold">DYKENO®</strong>, 15 000+ položek skladem a distribuční centrum 5 000 m².
-          </p>
-
-          {/* Action CTAs */}
-          <div
-            data-scroll-reveal
-            data-scroll-delay="200"
-            className="flex flex-wrap items-center gap-3"
-          >
+          {/* Right Promo Group Banners (4 cols) */}
+          <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
             <a
-              href="#bento-prehled"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-[#ff5a1f] hover:bg-[#e04b12] text-white font-medium text-sm transition-all shadow-sm hover:shadow-lg hover:shadow-[#ff5a1f]/25 group"
+              href="#b2b-vyhody"
+              className="eshop-card p-5 flex flex-col justify-between bg-gray-50 dark:bg-zinc-900"
             >
-              <span>Prozkoumat řešení</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wide text-[#e64d12]">
+                  Velkoobchod B2B
+                </span>
+                <h2 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-1.5">
+                  Individuální ceníky & faktura 14 dní
+                </h2>
+                <p className="text-xs text-gray-600 dark:text-zinc-400 leading-relaxed">
+                  Automatické načtení firmy přes IČO (ARES / Foxentry), přepínání cen bez DPH a 100% náhradní plnění.
+                </p>
+              </div>
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-[#e64d12]">
+                Registrovat B2B účet <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </a>
 
-            <button
-              onClick={onOpenBrochure}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 text-slate-900 dark:text-white font-medium text-sm border border-slate-200 dark:border-zinc-800 transition-colors shadow-xs cursor-pointer"
+            <a
+              href="#katalog"
+              className="eshop-card p-5 flex flex-col justify-between bg-gray-50 dark:bg-zinc-900"
             >
-              <Download className="w-4 h-4 text-slate-500 dark:text-zinc-400" />
-              <span>Brožura (PDF)</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Right Column: Modern Live Ecosystem Console */}
-        <div data-scroll-reveal data-scroll-delay="150" className="lg:col-span-5">
-          <div className="card-modern p-5 sm:p-6 relative overflow-hidden">
-            {/* Top Header of Console */}
-            <div className="flex items-center justify-between pb-3.5 mb-3.5 border-b border-slate-100 dark:border-zinc-800/80">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
-                <span className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
-                  KORUS B2B HUB
+              <div>
+                <span className="text-xs font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                  Množstevní akce
                 </span>
+                <h2 className="text-lg font-bold text-gray-900 dark:text-white mt-1 mb-1.5">
+                  Sady pracovních oděvů & akce 3+1
+                </h2>
+                <p className="text-xs text-gray-600 dark:text-zinc-400 leading-relaxed">
+                  Zvýhodněné komplety montérek, bund a obuvi pro celé provozy. Přímá expedice ze skladu Podbořany.
+                </p>
               </div>
-              <span className="text-[11px] font-mono text-emerald-600 dark:text-emerald-400 font-semibold bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-0.5 rounded-full">
-                WMS Live: 100 %
+              <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-gray-900 dark:text-white">
+                Zobrazit akční nabídku <ArrowRight className="w-3.5 h-3.5" />
               </span>
-            </div>
+            </a>
+          </div>
+        </div>
 
-            {/* Warehouse Dispatch Indicator */}
-            <div className="grid grid-cols-2 gap-3 mb-5">
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/70 border border-slate-200/60 dark:border-zinc-800/60">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-zinc-400 font-medium mb-1">
-                  <Truck className="w-3.5 h-3.5 text-[#ff5a1f]" />
-                  <span>Expedice</span>
-                </div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
-                  Do 24 hodin
-                </div>
-                <div className="text-[10px] text-slate-400 dark:text-zinc-500 mt-0.5">
-                  Centrální sklad Podbořany
-                </div>
+        {/* Trust & Logistics Strip (§7, §8, §9) */}
+        <div className="mt-6 pt-5 border-t border-gray-200 dark:border-zinc-800 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#e64d12] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                6 500+ produktů OOPP
               </div>
-
-              <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-zinc-950/70 border border-slate-200/60 dark:border-zinc-800/60">
-                <div className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-zinc-400 font-medium mb-1">
-                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" />
-                  <span>Skladová zásoba</span>
-                </div>
-                <div className="text-sm font-bold text-slate-900 dark:text-white">
-                  15 480 položek
-                </div>
-                <div className="text-[10px] text-slate-400 dark:text-zinc-500 mt-0.5">
-                  Okamžitě k odeslání
-                </div>
+              <div className="text-xs text-gray-600 dark:text-zinc-400">
+                Online skladová dostupnost z ERP Vario
               </div>
             </div>
+          </div>
 
-            {/* Interactive Industry Standard Selector */}
-            <div className="mb-4">
-              <p className="text-[11px] font-semibold text-slate-500 dark:text-zinc-400 uppercase tracking-wider mb-2">
-                Přednastavené sestavy pro provozy:
-              </p>
-              <div className="grid grid-cols-3 gap-1.5">
-                {[
-                  { id: 'auto', label: 'Automotive' },
-                  { id: 'energy', label: 'Energetika' },
-                  { id: 'logistics', label: 'Logistika' },
-                ].map((s) => (
-                  <button
-                    key={s.id}
-                    onClick={() => setActiveSegment(s.id as any)}
-                    className={`py-2 px-2.5 rounded-lg text-xs font-semibold transition-all cursor-pointer text-center ${
-                      activeSegment === s.id
-                        ? 'bg-[#ff5a1f] text-white shadow-xs'
-                        : 'bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white'
-                    }`}
-                  >
-                    {s.label}
-                  </button>
-                ))}
+          <div className="flex items-start gap-3">
+            <Truck className="w-5 h-5 text-[#e64d12] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                PPL, Zásilkovna, Balíkovna
+              </div>
+              <div className="text-xs text-gray-600 dark:text-zinc-400">
+                Doprava zdarma od 2 500 Kč nebo odběr Podbořany
               </div>
             </div>
-
-            {/* Live Segment Card */}
-            {(() => {
-              const seg = segmentPreviews[activeSegment];
-              return (
-                <div className="p-4 rounded-xl bg-slate-50 dark:bg-zinc-950/80 border border-slate-200/80 dark:border-zinc-800/80 transition-all">
-                  <div className="flex items-center justify-between mb-1.5">
-                    <span className="text-xs font-bold text-slate-900 dark:text-white">
-                      {seg.tag}
-                    </span>
-                    <span className="text-[10px] font-mono text-[#ff5a1f] font-semibold">
-                      {seg.norm}
-                    </span>
-                  </div>
-                  <p className="text-xs text-slate-600 dark:text-zinc-300 font-medium mb-2">
-                    {seg.rec}
-                  </p>
-                  <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold pt-2 border-t border-slate-200/60 dark:border-zinc-800/60">
-                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                    <span>{seg.metric}</span>
-                  </div>
-                </div>
-              );
-            })()}
-
-            {/* Direct Audit Callout */}
-            <div className="mt-4 pt-3 border-t border-slate-100 dark:border-zinc-800/80 flex items-center justify-between text-xs">
-              <span className="text-slate-500 dark:text-zinc-400">Vzorkování přímo u linek:</span>
-              <a
-                href="#kontakt"
-                className="font-semibold text-[#ff5a1f] hover:underline flex items-center gap-1"
-              >
-                <span>Nezávazná poptávka</span>
-                <span className="text-[11px]">→</span>
-              </a>
-            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Typographic Key Metrics Strip */}
-      <div
-        data-scroll-reveal
-        data-scroll-delay="250"
-        className="grid grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 py-6 sm:py-7 border-b border-slate-200/80 dark:border-zinc-800/80"
-      >
-        <div>
-          <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-1">
-            25+ let
-          </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-medium">
-            Stabilní partnerství na trhu od roku 1999
-          </p>
-        </div>
-
-        <div>
-          <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-1">
-            15 000+
-          </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-medium">
-            Položek certifikovaných OOPP a techniky
-          </p>
-        </div>
-
-        <div>
-          <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-1">
-            5 000 m²
-          </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-medium">
-            Centrální sklad s digitálním WMS systémem
-          </p>
-        </div>
-
-        <div>
-          <div className="text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight mb-1">
-            8 zemí
-          </div>
-          <p className="text-xs sm:text-sm text-slate-500 dark:text-zinc-400 font-medium">
-            Pravidelný evropský export a systémový servis
-          </p>
-        </div>
-      </div>
-
-      {/* Client Logos Trust Strip */}
-      <div data-scroll-reveal data-scroll-delay="300" className="pt-6 sm:pt-7">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-zinc-400 mb-4">
-          Důvěřují nám lídři evropského průmyslu a výrobních závodů:
-        </p>
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-3.5 items-center">
-          {clients.map((c) => (
-            <div
-              key={c.name}
-              className="flex flex-col items-center justify-center p-2.5 sm:p-3 rounded-xl bg-white dark:bg-zinc-900/70 border border-slate-200/80 dark:border-zinc-800/80 hover:border-[#ff5a1f]/60 dark:hover:border-[#ff5a1f]/60 hover:shadow-xs transition-all duration-200 group"
-              title={`${c.name} • ${c.plant}`}
-            >
-              <div className="h-7 w-full flex items-center justify-center">
-                <img
-                  src={`/assets/${c.dark}`}
-                  alt={c.name}
-                  className="max-h-6 w-auto max-w-[85px] object-contain opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-200 dark:hidden"
-                  loading="lazy"
-                />
-                <img
-                  src={`/assets/${c.light}`}
-                  alt={c.name}
-                  className="max-h-6 w-auto max-w-[85px] object-contain opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-200 hidden dark:block"
-                  loading="lazy"
-                />
+          <div className="flex items-start gap-3">
+            <ShieldCheck className="w-5 h-5 text-[#e64d12] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                GP WebPay & Faktura 14 dní
               </div>
-              <span className="text-[10px] font-mono font-medium text-slate-500 dark:text-zinc-400 mt-1.5 text-center truncate max-w-full group-hover:text-[#ff5a1f] transition-colors">
-                {c.plant}
-              </span>
+              <div className="text-xs text-gray-600 dark:text-zinc-400">
+                Apple Pay, Google Pay, dobírka i B2B splatnost
+              </div>
             </div>
-          ))}
+          </div>
+
+          <div className="flex items-start gap-3">
+            <CheckCircle2 className="w-5 h-5 text-[#e64d12] shrink-0 mt-0.5" />
+            <div>
+              <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                Heureka Ověřeno zákazníky
+              </div>
+              <div className="text-xs text-gray-600 dark:text-zinc-400">
+                25 let na trhu • Bezpečnostní listy PDF u zboží
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
