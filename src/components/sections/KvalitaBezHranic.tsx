@@ -71,30 +71,47 @@ const ROUTES = [
 ];
 
 export const KvalitaBezHranic: React.FC = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [inView, setInView] = useState(false);
+  const mapRef = useRef<HTMLDivElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const [mapInView, setMapInView] = useState(false);
+  const [statsInView, setStatsInView] = useState(false);
   const [counts, setCounts] = useState<number[]>(STATS.map(() => 0));
 
   useEffect(() => {
-    const el = sectionRef.current;
-    if (!el) return;
+    const mapEl = mapRef.current;
+    const statsEl = statsRef.current;
 
-    const observer = new IntersectionObserver(
+    const mapObserver = new IntersectionObserver(
       (entries) => {
         if (entries[0]?.isIntersecting) {
-          setInView(true);
-          observer.disconnect();
+          setMapInView(true);
+          mapObserver.disconnect();
         }
       },
-      { threshold: 0.18 }
+      { threshold: 0.45, rootMargin: '0px 0px -10% 0px' }
     );
 
-    observer.observe(el);
-    return () => observer.disconnect();
+    const statsObserver = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setStatsInView(true);
+          statsObserver.disconnect();
+        }
+      },
+      { threshold: 0.35, rootMargin: '0px 0px -8% 0px' }
+    );
+
+    if (mapEl) mapObserver.observe(mapEl);
+    if (statsEl) statsObserver.observe(statsEl);
+
+    return () => {
+      mapObserver.disconnect();
+      statsObserver.disconnect();
+    };
   }, []);
 
   useEffect(() => {
-    if (!inView) return;
+    if (!statsInView) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
@@ -117,7 +134,7 @@ export const KvalitaBezHranic: React.FC = () => {
 
     rafId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(rafId);
-  }, [inView]);
+  }, [statsInView]);
 
   const formatNum = (n: number) => new Intl.NumberFormat('cs-CZ').format(n);
 
@@ -130,17 +147,12 @@ export const KvalitaBezHranic: React.FC = () => {
 
   return (
     <section
-      ref={sectionRef}
       id="kvalita-bez-hranic"
       className="py-16 sm:py-20 bg-white dark:bg-[#171a21] border-y border-gray-200 dark:border-zinc-800 overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Heading */}
-        <div
-          className={`max-w-2xl mb-10 transition-all duration-700 ${
-            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
-          }`}
-        >
+        <div className="max-w-2xl mb-10">
           <span className="text-xs font-semibold uppercase tracking-wider text-[#e64d12]">
             KORUS EU • Mezinárodní dosah
           </span>
@@ -153,10 +165,11 @@ export const KvalitaBezHranic: React.FC = () => {
           </p>
         </div>
 
-        {/* Dotted World Map */}
+        {/* Dotted World Map – triggers right when scrolled onto the map */}
         <div
+          ref={mapRef}
           className={`relative rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-[#0f1115] p-4 sm:p-8 transition-all duration-1000 ease-out ${
-            inView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+            mapInView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}
         >
           <svg
@@ -213,7 +226,7 @@ export const KvalitaBezHranic: React.FC = () => {
                     strokeLinecap="round"
                     pathLength={100}
                     strokeDasharray="100"
-                    strokeDashoffset={inView ? 0 : 100}
+                    strokeDashoffset={mapInView ? 0 : 100}
                     style={{
                       transition: `stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1) ${idx * 100}ms`,
                     }}
@@ -221,7 +234,7 @@ export const KvalitaBezHranic: React.FC = () => {
                   <circle
                     cx={route.x}
                     cy={route.y}
-                    r={inView ? 4 : 0}
+                    r={mapInView ? 4 : 0}
                     className="fill-[#e64d12] stroke-white dark:stroke-[#0f1115]"
                     strokeWidth="1.5"
                     style={{
@@ -234,7 +247,7 @@ export const KvalitaBezHranic: React.FC = () => {
                     textAnchor="middle"
                     className="fill-gray-700 dark:fill-zinc-300 text-[10px] font-mono font-semibold"
                     style={{
-                      opacity: inView ? 1 : 0,
+                      opacity: mapInView ? 1 : 0,
                       transition: `opacity 0.5s ease-out ${620 + idx * 100}ms`,
                     }}
                   >
@@ -260,14 +273,14 @@ export const KvalitaBezHranic: React.FC = () => {
         </div>
 
         {/* 3 Animated Horizontal Bar Charts matching korus.eu (2000–2022) */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div ref={statsRef} className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
           {STATS.map((stat, idx) => (
             <div
               key={stat.id}
               className={`eshop-card p-6 flex flex-col justify-between transition-all duration-700 ${
-                inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                statsInView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
               }`}
-              style={{ transitionDelay: `${200 + idx * 120}ms` }}
+              style={{ transitionDelay: `${150 + idx * 120}ms` }}
             >
               <div>
                 <div className="text-xs font-semibold uppercase tracking-wider text-[#e64d12] mb-1">
@@ -297,7 +310,7 @@ export const KvalitaBezHranic: React.FC = () => {
                             : 'bg-gray-200 dark:bg-zinc-700 group-hover:bg-gray-300 dark:group-hover:bg-zinc-600'
                         }`}
                         style={{
-                          width: inView ? `${bar.widthPct}%` : '0%',
+                          width: statsInView ? `${bar.widthPct}%` : '0%',
                           transitionDelay: `${220 + idx * 120 + bIdx * 140}ms`,
                         }}
                       />
@@ -308,8 +321,8 @@ export const KvalitaBezHranic: React.FC = () => {
                             : 'text-gray-400 dark:text-zinc-500'
                         }`}
                         style={{
-                          opacity: inView ? 1 : 0,
-                          transform: inView ? 'translateX(0)' : 'translateX(-6px)',
+                          opacity: statsInView ? 1 : 0,
+                          transform: statsInView ? 'translateX(0)' : 'translateX(-6px)',
                           transitionDelay: `${420 + idx * 120 + bIdx * 140}ms`,
                         }}
                       >
