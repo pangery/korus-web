@@ -3,24 +3,24 @@ import { ChevronDown } from '../Icons';
 
 const FAQS = [
   {
-    q: 'Jak funguje přepnutí na B2B ceny bez DPH a fakturu se splatností 14 dní?',
-    a: 'Stačí se zaregistrovat na IČO (údaje z ARES předvyplní Foxentry). Po schválení účtu se vám automaticky aktivují smluvní ceny z ERP Vario, zobrazení bez DPH a platební metoda Faktura se splatností 14 dní.',
+    q: 'Jak probíhá nastavení rámcové smlouvy a individuálních B2B ceníků?',
+    a: 'Na základě auditu vašeho provozu a roční spotřeby připravíme individuální cenovou nabídku, smluvní splatnost faktur a dedikovaný B2B portál s limity spotřeby na jednotlivá střediska.',
   },
   {
-    q: 'Jak je řešena doprava u těžších objednávek?',
-    a: 'U každého produktu v ERP Vario evidujeme přesnou hmotnost v gramech. Košík váhu automaticky sčítá – při překročení 5 kg se automaticky skryje Zásilkovna a zůstanou dostupné PPL, Balíkovna nebo osobní odběr v Podbořanech.',
+    q: 'Zajišťujete konsignační sklady a výdejní automaty OOPP přímo v závodě?',
+    a: 'Ano, pro střední a velké výrobní podniky instalujeme a pravidelně doplňujeme výdejní automaty i konsignační sklady, které snižují administrativu a šetří až 30 % spotřeby OOPP.',
   },
   {
-    q: 'Poskytujete k chemickým produktům a OOPP bezpečnostní listy?',
-    a: 'Ano, všechny bezpečnostní listy (PDF) i technické manuály jsou nahrány přímo u detailu produktu jako přílohy ke stažení.',
+    q: 'Lze přes KORUS čerpat 100% náhradní plnění pro celé roční odběry?',
+    a: 'Ano, na kompletní sortiment OOPP, pracovních oděvů a obuvi poskytujeme 100% náhradní plnění dle zákona č. 435/2004 Sb. s garantovanou evidencí v elektronickém portálu MPSV.',
   },
   {
-    q: 'Lze přes KORUS čerpat 100% náhradní plnění?',
-    a: 'Ano, na sortiment OOPP, pracovních oděvů a obuvi poskytujeme náhradní plnění dle zákona č. 435/2004 Sb. s řádnou evidencí v portálu MPSV.',
+    q: 'Provádíte před podpisem smlouvy audit pracoviště a vzorkování velikostí?',
+    a: 'Ano, naši specialisté přijedou přímo do vašeho závodu, vyhodnotí BOZP rizika dle platných norem a přivezou kompletní velikostní řady oděvů a obuvi DYKENO® k vyzkoušení.',
   },
   {
-    q: 'Provádíte zakázkový potisk nebo výšivku firemního loga?',
-    a: 'Ano, máme vlastní dílnu v ČR pro sítotisk, DTF i strojní výšivky s odolností pro průmyslové praní do 90 °C.',
+    q: 'Zvládnete zakázkový potisk nebo výšivku firemního loga pro stovky zaměstnanců?',
+    a: 'Ano, disponujeme vlastní dílnou v ČR pro sítotisk, DTF i strojní výšivky s certifikovanou odolností pro průmyslové praní do 90 °C a rychlým došíváním pro nové zaměstnance.',
   },
 ];
 
@@ -38,7 +38,7 @@ export const Faq: React.FC = () => {
             Časté dotazy
           </span>
           <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight mt-1">
-            Vše o nákupu, B2B a logistice
+            Vše o rámcových smlouvách, logistice a OZP
           </h2>
         </div>
 

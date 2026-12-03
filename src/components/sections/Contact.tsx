@@ -20,7 +20,7 @@ export const Contact: React.FC = () => {
                 Kontakt &amp; Logistické centrum
               </span>
               <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight mt-1">
-                Ozvěte se nám ohledně B2B i e-shopu
+                Domluvte si obchodní jednání nebo audit
               </h2>
             </div>
 
@@ -69,7 +69,7 @@ export const Contact: React.FC = () => {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-4">
                 <h3 className="text-base font-bold text-gray-900 dark:text-white">
-                  Nezávazná poptávka / B2B registrace
+                  Poptávka rámcové smlouvy / výběrového řízení
                 </h3>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
@@ -115,7 +115,7 @@ export const Contact: React.FC = () => {
                   <textarea
                     id="c-msg"
                     rows={3}
-                    placeholder="Např. poptávka pracovní obuvi DYKENO S3S pro 50 zaměstnanců + náhradní plnění..."
+                    placeholder="Např. rámcová smlouva OOPP pro 250 zaměstnanců, výdejní automat + 100% náhradní plnění..."
                     className="w-full px-3 py-2 text-sm rounded-md bg-gray-50 dark:bg-zinc-900 border border-gray-300 dark:border-zinc-700 text-gray-900 dark:text-white"
                   />
                 </div>
