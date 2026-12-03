@@ -7,27 +7,27 @@ export interface HeroProps {
 
 const SLIDES = [
   {
-    id: 'dykeno-obuv',
+    id: 'enterprise-oopp',
     num: '01',
-    shortLabel: 'DYKENO® Obuv S3S',
-    badge: 'Novinka v katalogu',
-    title: 'Bezpečnostní obuv DYKENO® S3S',
+    shortLabel: 'Systémové dodávky',
+    badge: 'Pro průmyslové závody',
+    title: 'Komplexní zásobování OOPP pro velké provozy',
     description:
-      'Karbonová špička, kevlarová planžeta proti propichu a ESD certifikace. Skladem v Podbořanech s expedicí do 24 hodin.',
-    cta: 'Prohlédnout portfolio',
-    href: '#sluzby',
+      'Rámcové smlouvy, konsignační sklady, výdejní automaty a distribuční centrum 5 000 m² v Podbořanech. Spolehlivý partner pro více než 200 průmyslových podniků v Evropě.',
+    cta: 'Poptat B2B spolupráci',
+    href: '#kontakt',
     image: 'assets/korus-hq-hero.jpg',
     imageAlt: 'Sídlo a distribuční centrum KORUS EU a.s. Podbořany',
   },
   {
     id: 'dykeno-odevy',
     num: '02',
-    shortLabel: 'DYKENO® Oděvy',
-    badge: 'Akce 3+1 na sady',
-    title: 'Pracovní oděvy DYKENO® Premium',
+    shortLabel: 'DYKENO® & Branding',
+    badge: 'Vlastní vývoj a dílna',
+    title: 'Pracovní oděvy a obuv DYKENO® s firemním logem',
     description:
-      '4-směrný stretch s výztuhami Cordura® 500D. Možnost zakázkového potisku nebo strojní výšivky firemního loga.',
-    cta: 'Zobrazit služby & potisk',
+      'Certifikovaná obuv S3S a oděvy s výztuhami Cordura® 500D pro náročný provoz. Vlastní dílna v ČR pro sítotisk, DTF i strojní výšivku s odolností do 90 °C.',
+    cta: 'Prohlédnout služby',
     href: '#sluzby',
     image: 'assets/dykeno_premium-863x1024.jpg',
     imageAlt: 'Pracovní oděvy DYKENO Premium',
@@ -35,12 +35,12 @@ const SLIDES = [
   {
     id: 'b2b-velkoobchod',
     num: '03',
-    shortLabel: 'B2B & ERP Vario',
-    badge: 'Pro firmy a provozy',
-    title: 'B2B ceníky, faktura 14 dní a náhradní plnění',
+    shortLabel: 'Náhradní plnění & B2B',
+    badge: 'Zákon č. 435/2004 Sb.',
+    title: '100% náhradní plnění a B2B portál na míru',
     description:
-      'Rychlá registrace přes IČO (ARES), individuální slevy napojené na ERP Vario a vyhledávání variant podle EAN kódů.',
-    cta: 'Zjistit podmínky B2B',
+      'Individuální smluvní ceníky napojené na ERP, limity spotřeby na jednotlivá střediska, splatnost faktur a garantovaná evidence v elektronickém portálu MPSV.',
+    cta: 'Podmínky náhradního plnění',
     href: '#partneri',
     image: 'assets/tech-863x1024.jpg',
     imageAlt: 'Ochranné rukavice DYKENO Tech pro průmysl',
@@ -178,60 +178,60 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBrochure }) => {
             </div>
           </div>
 
-          {/* Right Promo Group Banners (4 cols) */}
+          {/* Right Enterprise B2B Cards (4 cols) */}
           <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-5">
+            <a
+              href="#kontakt"
+              className="eshop-card group p-6 sm:p-7 flex flex-col justify-between bg-gray-50 dark:bg-zinc-900"
+            >
+              <div>
+                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#c93b0e] dark:text-[#dc4a1a]">
+                  Tendry &amp; Rámcové smlouvy
+                </span>
+                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight mt-2 mb-2.5 leading-snug">
+                  Audit pracoviště &amp; nabídka do tendru
+                </h2>
+                <p className="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed">
+                  Připravíme technickou specifikaci, vzorkování velikostí přímo ve výrobě a optimalizaci nákladů na OOPP.
+                </p>
+              </div>
+              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#c93b0e] dark:text-[#dc4a1a]">
+                Poptat obchodní jednání <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </span>
+            </a>
+
             <a
               href="#partneri"
               className="eshop-card group p-6 sm:p-7 flex flex-col justify-between bg-gray-50 dark:bg-zinc-900"
             >
               <div>
-                <span className="text-xs font-mono font-semibold uppercase tracking-wider text-[#c93b0e] dark:text-[#dc4a1a]">
-                  Velkoobchod B2B
-                </span>
-                <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight mt-2 mb-2.5 leading-snug">
-                  Individuální ceníky &amp; faktura 14 dní
-                </h2>
-                <p className="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed">
-                  Automatické načtení firmy přes IČO (ARES / Foxentry), přepínání cen bez DPH a 100% náhradní plnění.
-                </p>
-              </div>
-              <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#c93b0e] dark:text-[#dc4a1a]">
-                Registrovat B2B účet <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </span>
-            </a>
-
-            <a
-              href="#sluzby"
-              className="eshop-card group p-6 sm:p-7 flex flex-col justify-between bg-gray-50 dark:bg-zinc-900"
-            >
-              <div>
                 <span className="text-xs font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
-                  Množstevní akce
+                  Zákon č. 435/2004 Sb.
                 </span>
                 <h2 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white tracking-tight mt-2 mb-2.5 leading-snug">
-                  Sady pracovních oděvů &amp; akce 3+1
+                  100% Náhradní plnění (OZP)
                 </h2>
                 <p className="text-sm text-gray-600 dark:text-zinc-400 leading-relaxed">
-                  Zvýhodněné komplety montérek, bund a obuvi pro celé provozy. Přímá expedice ze skladu Podbořany.
+                  Plné pokrytí povinného podílu OZP odběrem ochranných pomůcek s garantovanou evidencí v portálu MPSV.
                 </p>
               </div>
               <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gray-900 dark:text-white">
-                Zobrazit akční nabídku <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                Zjistit podmínky OZP <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
               </span>
             </a>
           </div>
         </div>
 
-        {/* Trust & Logistics Strip (§7, §8, §9) */}
+        {/* Enterprise Credentials Strip */}
         <div className="mt-6 pt-5 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-white">
           <div className="flex items-start gap-3">
             <CheckCircle2 className="w-5 h-5 text-[#dc4a1a] shrink-0 mt-0.5" />
             <div>
               <div className="text-sm font-semibold text-white">
-                6 500+ produktů OOPP
+                25+ let na evropském trhu
               </div>
               <div className="text-xs text-gray-300">
-                Online skladová dostupnost z ERP Vario
+                Stabilní český partner od roku 1999
               </div>
             </div>
           </div>
@@ -240,10 +240,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBrochure }) => {
             <Truck className="w-5 h-5 text-[#dc4a1a] shrink-0 mt-0.5" />
             <div>
               <div className="text-sm font-semibold text-white">
-                PPL, Zásilkovna, Balíkovna
+                5 000 m² sklad Podbořany
               </div>
               <div className="text-xs text-gray-300">
-                Doprava zdarma od 2 500 Kč nebo odběr Podbořany
+                6 500+ položek OOPP k okamžité expedici
               </div>
             </div>
           </div>
@@ -252,10 +252,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBrochure }) => {
             <ShieldCheck className="w-5 h-5 text-[#dc4a1a] shrink-0 mt-0.5" />
             <div>
               <div className="text-sm font-semibold text-white">
-                GP WebPay & Faktura 14 dní
+                200+ průmyslových závodů
               </div>
               <div className="text-xs text-gray-300">
-                Apple Pay, Google Pay, dobírka i B2B splatnost
+                Systémové dodávky do 8 zemí Evropy
               </div>
             </div>
           </div>
@@ -264,10 +264,10 @@ export const Hero: React.FC<HeroProps> = ({ onOpenBrochure }) => {
             <CheckCircle2 className="w-5 h-5 text-[#dc4a1a] shrink-0 mt-0.5" />
             <div>
               <div className="text-sm font-semibold text-white">
-                Heureka Ověřeno zákazníky
+                ISO 9001 &amp; 100% OZP
               </div>
               <div className="text-xs text-gray-300">
-                25 let na trhu • Bezpečnostní listy PDF u zboží
+                Certifikovaná kvalita a systém EKO-KOM
               </div>
             </div>
           </div>
