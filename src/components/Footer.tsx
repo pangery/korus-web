@@ -32,40 +32,40 @@ export const Footer: React.FC<FooterProps> = ({ onOpenBrochure }) => {
             <h3 className="font-semibold text-white mb-3 text-sm">Vše o nákupu</h3>
             <ul className="space-y-2 text-xs text-gray-400">
               <li><a href="#katalog" className="hover:text-white transition-colors">Katalog produktů</a></li>
-              <li><a href="#b2b-vyhody" className="hover:text-white transition-colors">B2B velkoobchod a ceníky</a></li>
-              <li><a href="#faq" className="hover:text-white transition-colors">Návod na nákup & FAQ</a></li>
-              <li><a href="#kontakt" className="hover:text-white transition-colors">Doprava a platba</a></li>
-              <li><a href="#kontakt" className="hover:text-white transition-colors">Obchodní podmínky a reklamace</a></li>
-              <li><a href="#kontakt" className="hover:text-white transition-colors">Ochrana osobních údajů (GDPR)</a></li>
+              <li><a href="#partneri" className="hover:text-white transition-colors">100% Náhradní plnění (OZP)</a></li>
+              <li><a href="#sluzby" className="hover:text-white transition-colors">Portfolio průmyslových služeb</a></li>
+              <li><a href="#odvetvi" className="hover:text-white transition-colors">Řešení podle odvětví</a></li>
+              <li><a href="#kvalita-bez-hranic" className="hover:text-white transition-colors">Kvalita bez hranic &amp; export</a></li>
+              <li><a href="#faq" className="hover:text-white transition-colors">Časté dotazy (B2B &amp; tendry)</a></li>
             </ul>
           </div>
 
-          {/* Col 3: Doprava a platby (§7 & §8) */}
+          {/* Col 3: Enterprise B2B & Logistika */}
           <div>
-            <h3 className="font-semibold text-white mb-3 text-sm">Doprava a platby</h3>
+            <h3 className="font-semibold text-white mb-3 text-sm">Logistika &amp; B2B servis</h3>
             <ul className="space-y-2 text-xs text-gray-400">
-              <li>PPL (Privat, ParcelShop, ParcelBox)</li>
-              <li>Zásilkovna & Balíkovna</li>
-              <li>Osobní odběr Podbořany</li>
-              <li>GP WebPay (kartou, Apple Pay, Google Pay)</li>
-              <li>Bankovní převod, Dobírka</li>
-              <li>B2B Faktura se splatností 14 dní</li>
+              <li>Rámcové smlouvy &amp; výběrová řízení</li>
+              <li>Konsignační sklady &amp; výdejní automaty</li>
+              <li>Distribuční centrum 5 000 m² Podbořany</li>
+              <li>Zakázkový potisk a strojní výšivka (90 °C)</li>
+              <li>Audity pracovišť &amp; vzorkování velikostí</li>
+              <li>Certifikace ISO 9001 &amp; systém EKO-KOM</li>
             </ul>
           </div>
 
           {/* Col 4: Kontakt & Katalog */}
           <div>
-            <h3 className="font-semibold text-white mb-3 text-sm">Zákaznická podpora</h3>
+            <h3 className="font-semibold text-white mb-3 text-sm">Obchodní oddělení B2B</h3>
             <p className="text-xs text-gray-400 mb-1">
-              Telefon: <a href="tel:+420415210210" className="text-white hover:underline">+420 415 210 210</a>
+              Telefon: <a href="tel:+420415210210" className="text-white hover:underline font-mono">+420 415 210 210</a>
             </p>
             <p className="text-xs text-gray-400 mb-4">
-              E-mail: <a href="mailto:eshop@korus.eu" className="text-white hover:underline">eshop@korus.eu</a>
+              E-mail: <a href="mailto:korus@korus.eu" className="text-white hover:underline">korus@korus.eu</a>
             </p>
             <button
               type="button"
               onClick={onOpenBrochure}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-md bg-[#e64d12] hover:bg-[#c93f0b] text-white text-xs font-semibold transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-[#c93b0e] hover:bg-[#a82f09] text-white text-xs font-semibold uppercase tracking-wide transition-colors cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               <span>Stáhnout katalog (PDF)</span>

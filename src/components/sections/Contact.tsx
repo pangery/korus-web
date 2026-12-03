@@ -36,8 +36,8 @@ export const Contact: React.FC = () => {
               </div>
               <div className="flex items-center gap-2.5 text-gray-900 dark:text-white font-semibold">
                 <Mail className="w-4 h-4 text-[#c93b0e] dark:text-[#dc4a1a]" />
-                <a href="mailto:eshop@korus.eu" className="hover:text-[#c93b0e] transition-colors">
-                  eshop@korus.eu
+                <a href="mailto:korus@korus.eu" className="hover:text-[#c93b0e] transition-colors">
+                  korus@korus.eu
                 </a>
               </div>
               <div className="pt-3 border-t border-gray-200 dark:border-zinc-800 text-xs text-gray-600 dark:text-zinc-400 space-y-1">
