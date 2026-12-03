@@ -128,32 +128,32 @@ export const PartnersMarquee: React.FC = () => {
           {marqueeList.map((item, idx) => (
             <div
               key={`${item.name}-${idx}`}
-              className="h-16 sm:h-18 px-5 sm:px-6 rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-zinc-900/90 backdrop-blur-md flex items-center gap-4 shrink-0 shadow-xs hover:shadow-md hover:border-[#ff5a1f]/60 dark:hover:border-[#ff5a1f]/60 transition-all duration-300 group cursor-default"
+              className="h-16 sm:h-18 px-5 sm:px-6 rounded-sm border border-gray-200/90 dark:border-zinc-800 bg-white dark:bg-[#13161c] flex items-center gap-4 shrink-0 hover:border-[#c93b0e]/60 dark:hover:border-[#dc4a1a]/60 transition-all duration-200 group cursor-default"
             >
               {/* Logo Container with Light/Dark contrast versions */}
               <div className="flex items-center justify-center shrink-0 min-w-[90px] max-w-[130px] h-8">
                 {/* Light Mode: Slate Dark Charcoal Logo */}
                 <img
-                  src={item.logoDark}
+                  src={`${import.meta.env.BASE_URL}${item.logoDark.replace(/^\//, '')}`}
                   alt={item.name}
-                  className="max-h-7 sm:max-h-8 max-w-[110px] sm:max-w-[125px] object-contain dark:hidden opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-200"
+                  className="max-h-7 sm:max-h-8 max-w-[110px] sm:max-w-[125px] object-contain dark:hidden opacity-85 group-hover:opacity-100 transition-opacity duration-200"
                   loading="lazy"
                 />
                 {/* Dark Mode: Crisp Pure White Logo */}
                 <img
-                  src={item.logoLight}
+                  src={`${import.meta.env.BASE_URL}${item.logoLight.replace(/^\//, '')}`}
                   alt={item.name}
-                  className="max-h-7 sm:max-h-8 max-w-[110px] sm:max-w-[125px] object-contain hidden dark:block opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-all duration-200"
+                  className="max-h-7 sm:max-h-8 max-w-[110px] sm:max-w-[125px] object-contain hidden dark:block opacity-85 group-hover:opacity-100 transition-opacity duration-200"
                   loading="lazy"
                 />
               </div>
 
               {/* Plant Location & Industry Tag */}
-              <div className="border-l border-slate-200 dark:border-zinc-800/90 pl-3.5 flex flex-col justify-center">
-                <span className="text-[12px] font-bold text-slate-800 dark:text-zinc-100 group-hover:text-[#ff5a1f] transition-colors whitespace-nowrap">
+              <div className="border-l border-gray-200 dark:border-zinc-800 pl-3.5 flex flex-col justify-center">
+                <span className="text-[12px] font-semibold text-gray-900 dark:text-zinc-100 group-hover:text-[#c93b0e] dark:group-hover:text-[#dc4a1a] transition-colors whitespace-nowrap">
                   {item.plant}
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider text-slate-400 dark:text-zinc-500 whitespace-nowrap">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-gray-500 dark:text-zinc-500 whitespace-nowrap">
                   {item.industry}
                 </span>
               </div>

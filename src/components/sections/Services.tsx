@@ -50,7 +50,7 @@ export const Services: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#e64d12]">
+            <span className="text-xs font-semibold uppercase tracking-wider text-[#c93b0e] dark:text-[#dc4a1a]">
               Portfolio služeb KORUS
             </span>
             <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 dark:text-white tracking-tight mt-1">
@@ -59,22 +59,29 @@ export const Services: React.FC = () => {
           </div>
           <div className="flex items-center gap-4 text-xs text-gray-600 dark:text-zinc-400">
             <span className="inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#e64d12]" /> ISO 9001
+              <ShieldCheck className="w-4 h-4 text-[#c93b0e] dark:text-[#dc4a1a]" /> ISO 9001
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <Truck className="w-4 h-4 text-[#e64d12]" /> Expedice 24 h
+              <Truck className="w-4 h-4 text-[#c93b0e] dark:text-[#dc4a1a]" /> Expedice 24 h
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <CheckCircle2 className="w-4 h-4 text-[#e64d12]" /> EKO-KOM
+              <CheckCircle2 className="w-4 h-4 text-[#c93b0e] dark:text-[#dc4a1a]" /> EKO-KOM
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {SERVICES.map((s) => (
-            <div key={s.num} className="eshop-card p-5 flex flex-col">
-              <span className="text-xs font-mono font-bold text-[#e64d12] mb-2">{s.num}</span>
-              <h3 className="text-sm font-bold text-gray-900 dark:text-white mb-1.5">{s.title}</h3>
+            <div key={s.num} className="eshop-card group p-5 flex flex-col">
+              <div className="flex items-center justify-between mb-2">
+                <span className="text-xs font-mono font-bold tabular-nums text-[#c93b0e] dark:text-[#dc4a1a]">
+                  {s.num}
+                </span>
+                <span className="w-4 h-px bg-gray-200 dark:bg-zinc-700 group-hover:w-7 group-hover:bg-[#c93b0e] transition-all duration-300" />
+              </div>
+              <h3 className="text-sm font-bold text-gray-900 dark:text-white group-hover:text-[#c93b0e] dark:group-hover:text-[#dc4a1a] transition-colors mb-1.5">
+                {s.title}
+              </h3>
               <p className="text-xs text-gray-600 dark:text-zinc-400 leading-relaxed">{s.desc}</p>
             </div>
           ))}

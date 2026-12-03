@@ -5,38 +5,38 @@
 
 @layer base {
   :root {
-    /* KORUS Brand & Upgates v34 Konverzní barva */
-    --brand-orange: #e64d12;
-    --brand-orange-hover: #c93f0b;
-    --brand-orange-subtle: #fff4ef;
-    --brand-orange-border: #fbd3c2;
+    /* KORUS Industrial Brand Palette (restrained, authoritative) */
+    --brand-orange: #c93b0e;
+    --brand-orange-hover: #a82f09;
+    --brand-orange-subtle: #fdf2ee;
+    --brand-orange-border: #f3c6b6;
 
-    --bg-page: #f6f7f9;
+    --bg-page: #f5f6f8;
     --bg-surface: #ffffff;
-    --bg-surface-muted: #f0f2f5;
-    --border-subtle: #e2e5ea;
-    --border-strong: #cbd2db;
+    --bg-surface-muted: #eceef2;
+    --border-subtle: #dce0e6;
+    --border-strong: #b8c0cc;
 
-    --text-primary: #111827;
+    --text-primary: #0f1419;
     --text-secondary: #374151;
-    --text-muted: #6b7280;
+    --text-muted: #5c6675;
   }
 
   .dark {
-    --brand-orange: #f05a1f;
-    --brand-orange-hover: #ff6e35;
-    --brand-orange-subtle: rgba(240, 90, 31, 0.14);
-    --brand-orange-border: rgba(240, 90, 31, 0.35);
+    --brand-orange: #dc4a1a;
+    --brand-orange-hover: #f05a28;
+    --brand-orange-subtle: rgba(220, 74, 26, 0.14);
+    --brand-orange-border: rgba(220, 74, 26, 0.35);
 
-    --bg-page: #0f1115;
-    --bg-surface: #171a21;
-    --bg-surface-muted: #1f232c;
-    --border-subtle: #2a2f3a;
-    --border-strong: #3d4454;
+    --bg-page: #0c0e12;
+    --bg-surface: #13161c;
+    --bg-surface-muted: #1b1f27;
+    --border-subtle: #252a34;
+    --border-strong: #39404f;
 
-    --text-primary: #f9fafb;
-    --text-secondary: #d1d5db;
-    --text-muted: #9ca3af;
+    --text-primary: #f3f4f6;
+    --text-secondary: #c5cbd4;
+    --text-muted: #8b95a5;
   }
 }
 
@@ -51,6 +51,12 @@ body {
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+::selection {
+  background-color: rgba(201, 59, 14, 0.18);
+  color: var(--text-primary);
 }
 
 /* Accessible focus outlines (EAA 2025 compliance) */
@@ -59,21 +65,45 @@ body {
   outline-offset: 2px;
 }
 
-/* Clean e-commerce card */
+/* Architectural industrial card (sharp, crisp, tactile motion) */
 .eshop-card {
+  position: relative;
+  overflow: hidden;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: 0.5rem;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  border-radius: 3px;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.2s ease,
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.eshop-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: var(--brand-orange);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.eshop-card:hover::before {
+  transform: scaleX(1);
 }
 
 .eshop-card:hover {
-  border-color: var(--border-strong);
-  box-shadow: 0 4px 12px rgba(17, 24, 39, 0.06);
+  transform: translateY(-3px);
+  border-color: rgba(201, 59, 14, 0.45);
+  box-shadow: 0 12px 28px -10px rgba(15, 20, 25, 0.12);
 }
 
 .dark .eshop-card:hover {
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  border-color: rgba(220, 74, 26, 0.5);
+  box-shadow: 0 14px 32px -10px rgba(0, 0, 0, 0.55);
 }
 
 /* Smooth anchor offset for sticky header */
@@ -153,11 +183,70 @@ section[id] {
   transform: translateY(0);
 }
 
+/* Staggered card entrance inside each revealed section (keyframe-based so hover stays instant) */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.layered-sheet > section .eshop-card {
+  opacity: 0;
+}
+
+.layered-sheet > section.is-revealed .eshop-card {
+  animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.layered-sheet > section.is-revealed .eshop-card:nth-child(2) { animation-delay: 60ms; }
+.layered-sheet > section.is-revealed .eshop-card:nth-child(3) { animation-delay: 120ms; }
+.layered-sheet > section.is-revealed .eshop-card:nth-child(4) { animation-delay: 180ms; }
+.layered-sheet > section.is-revealed .eshop-card:nth-child(5) { animation-delay: 240ms; }
+.layered-sheet > section.is-revealed .eshop-card:nth-child(6) { animation-delay: 300ms; }
+.layered-sheet > section.is-revealed .eshop-card:nth-child(7) { animation-delay: 360ms; }
+.layered-sheet > section.is-revealed .eshop-card:nth-child(8) { animation-delay: 420ms; }
+
+@keyframes heroKenBurns {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+.hero-ken-burns {
+  animation: heroKenBurns 6s ease-out forwards;
+}
+
+@keyframes heroProgressFill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-progress-fill {
+  transform-origin: left center;
+  animation: heroProgressFill 5.5s linear forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .layered-sheet > section {
+  .layered-sheet > section,
+  .layered-sheet > section .eshop-card {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+  .hero-ken-burns {
+    animation: none !important;
   }
 }
 
@@ -182,21 +271,49 @@ section[id] {
   }
 }
 
-/* Layered sheet sliding smoothly over Hero */
+/* Architectural sheet sliding cleanly over Hero */
 .layered-sheet {
   position: relative;
   z-index: 20;
-  border-top-left-radius: 1.75rem;
-  border-top-right-radius: 1.75rem;
   border-top: 1px solid var(--border-subtle);
-  box-shadow: 0 -20px 50px -15px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 -16px 40px -12px rgba(0, 0, 0, 0.1);
   background-color: var(--bg-page);
 }
 
 .dark .layered-sheet {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 -24px 60px -15px rgba(0, 0, 0, 0.65);
+  border-top: 1px solid var(--border-subtle);
+  box-shadow: 0 -20px 50px -12px rgba(0, 0, 0, 0.6);
 }
+
+/* Global Scroll-Reveal for sections inside layered-sheet */
+.layered-sheet section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.layered-sheet section.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.layered-sheet section .eshop-card {
+  opacity: 0;
+}
+
+.layered-sheet section.is-revealed .eshop-card {
+  animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.layered-sheet section.is-revealed .eshop-card:nth-child(2) { animation-delay: 60ms; }
+.layered-sheet section.is-revealed .eshop-card:nth-child(3) { animation-delay: 120ms; }
+.layered-sheet section.is-revealed .eshop-card:nth-child(4) { animation-delay: 180ms; }
+.layered-sheet section.is-revealed .eshop-card:nth-child(5) { animation-delay: 240ms; }
+.layered-sheet section.is-revealed .eshop-card:nth-child(6) { animation-delay: 300ms; }
+.layered-sheet section.is-revealed .eshop-card:nth-child(7) { animation-delay: 360ms; }
+.layered-sheet section.is-revealed .eshop-card:nth-child(8) { animation-delay: 420ms; }
 
 @media (prefers-reduced-motion: reduce) {
   html {

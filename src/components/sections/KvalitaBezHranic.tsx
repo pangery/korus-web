@@ -168,7 +168,7 @@ export const KvalitaBezHranic: React.FC = () => {
         {/* Dotted World Map – triggers right when scrolled onto the map */}
         <div
           ref={mapRef}
-          className={`relative rounded-xl border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-[#0f1115] p-4 sm:p-8 transition-all duration-1000 ease-out ${
+          className={`relative rounded-sm border border-gray-200 dark:border-zinc-800 bg-gray-50 dark:bg-[#0f1115] p-4 sm:p-8 transition-all duration-1000 ease-out ${
             mapInView ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}
         >

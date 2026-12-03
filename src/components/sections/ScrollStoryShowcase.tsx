@@ -155,17 +155,17 @@ export const ScrollStoryShowcase: React.FC = () => {
                   }}
                   data-step-index={idx}
                   onClick={() => setActiveIndex(idx)}
-                  className={`p-6 rounded-xl border transition-all duration-300 cursor-pointer ${
+                  className={`p-6 rounded-sm border transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? 'bg-gray-50 dark:bg-zinc-900 border-[#e64d12] shadow-md'
-                      : 'bg-white dark:bg-[#171a21] border-gray-200 dark:border-zinc-800 opacity-65 hover:opacity-100'
+                      ? 'bg-gray-50 dark:bg-[#13161c] border-[#c93b0e] border-l-2 shadow-sm'
+                      : 'bg-white dark:bg-[#13161c]/70 border-gray-200 dark:border-zinc-800 opacity-70 hover:opacity-100'
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-2">
                     <span
-                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded ${
+                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded-xs tabular-nums ${
                         isActive
-                          ? 'bg-[#e64d12] text-white'
+                          ? 'bg-[#c93b0e] text-white'
                           : 'bg-gray-100 dark:bg-zinc-800 text-gray-500 dark:text-zinc-400'
                       }`}
                     >
@@ -188,14 +188,14 @@ export const ScrollStoryShowcase: React.FC = () => {
 
           {/* Right Column: Sticky Interactive Visual Panel (Scroll WOW Effect) */}
           <div className="lg:col-span-6 lg:sticky lg:top-28">
-            <div className="rounded-2xl overflow-hidden border border-gray-200 dark:border-zinc-800 bg-gray-950 text-white shadow-2xl">
-              {/* Dynamic Top Gradient Accent */}
+            <div className="rounded-sm overflow-hidden border border-gray-200 dark:border-zinc-800 bg-[#0f1115] text-white shadow-xl">
+              {/* Dynamic Top Accent */}
               <div
-                className={`h-2 w-full bg-gradient-to-r ${current.accent} transition-all duration-500`}
+                className={`h-1 w-full bg-gradient-to-r ${current.accent} transition-all duration-500`}
               />
 
               <div className="p-6 sm:p-8">
-                {/* Step Progress Pills */}
+                {/* Step Progress Bars */}
                 <div className="flex items-center justify-between gap-2 mb-6">
                   <div className="flex items-center gap-1.5">
                     {STEPS.map((s, idx) => (
@@ -204,13 +204,13 @@ export const ScrollStoryShowcase: React.FC = () => {
                         type="button"
                         onClick={() => setActiveIndex(idx)}
                         aria-label={`Krok ${s.step}`}
-                        className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                          idx === activeIndex ? 'w-10 bg-[#f05a1f]' : 'w-3 bg-white/20 hover:bg-white/40'
+                        className={`h-1 transition-all duration-300 cursor-pointer ${
+                          idx === activeIndex ? 'w-10 bg-[#dc4a1a]' : 'w-3 bg-white/20 hover:bg-white/40'
                         }`}
                       />
                     ))}
                   </div>
-                  <span className="text-xs font-mono text-gray-400">
+                  <span className="text-xs font-mono tabular-nums text-gray-400">
                     Krok {current.step} / 0{STEPS.length}
                   </span>
                 </div>
@@ -218,7 +218,7 @@ export const ScrollStoryShowcase: React.FC = () => {
                 {/* Animated Content Switch */}
                 <div key={current.id} className="space-y-6 animate-fade-in">
                   <div>
-                    <div className="inline-flex items-center gap-2 text-xs font-semibold text-[#f05a1f] mb-2">
+                    <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#dc4a1a] mb-2">
                       {activeIndex === 2 ? (
                         <Truck className="w-4 h-4" />
                       ) : (
@@ -226,7 +226,7 @@ export const ScrollStoryShowcase: React.FC = () => {
                       )}
                       <span>{current.label}</span>
                     </div>
-                    <h4 className="text-xl sm:text-2xl font-bold text-white">
+                    <h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                       {current.visualTitle}
                     </h4>
                     <p className="text-xs sm:text-sm text-gray-400 mt-1">
@@ -239,10 +239,10 @@ export const ScrollStoryShowcase: React.FC = () => {
                     {current.metrics.map((m) => (
                       <div
                         key={m.label}
-                        className="p-3.5 rounded-xl bg-white/5 border border-white/10"
+                        className="p-3.5 rounded-sm bg-white/[0.04] border border-white/10"
                       >
-                        <div className="text-[11px] text-gray-400">{m.label}</div>
-                        <div className="text-base sm:text-lg font-bold text-white mt-0.5">
+                        <div className="text-[11px] uppercase tracking-wider text-gray-400">{m.label}</div>
+                        <div className="text-base sm:text-lg font-bold tabular-nums text-white mt-0.5">
                           {m.value}
                         </div>
                       </div>
@@ -253,7 +253,7 @@ export const ScrollStoryShowcase: React.FC = () => {
                   <ul className="space-y-2.5 pt-2">
                     {current.highlights.map((h) => (
                       <li key={h} className="flex items-start gap-2.5 text-sm text-gray-200">
-                        <CheckCircle2 className="w-4 h-4 text-[#f05a1f] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-4 h-4 text-[#dc4a1a] shrink-0 mt-0.5" />
                         <span>{h}</span>
                       </li>
                     ))}
