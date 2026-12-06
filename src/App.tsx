@@ -7,6 +7,7 @@ import { PartnersMarquee } from './components/PartnersMarquee';
 
 import { Hero } from './components/sections/Hero';
 import { Services } from './components/sections/Services';
+import { ProductCatalogList } from './components/sections/ProductCatalogList';
 import { Partners } from './components/sections/Partners';
 import { Industries } from './components/sections/Industries';
 import { About } from './components/sections/About';
@@ -86,13 +87,18 @@ export function App() {
             <PartnersMarquee />
           </div>
 
-          {/* 2. Official KORUS Services (Industrial Light Gray) */}
-          <div className="bg-[#f2f4f7] dark:bg-[#0f1115] border-t border-gray-200 dark:border-zinc-800">
+          {/* 2. Official KORUS Services (Regent Grey light tint) */}
+          <div className="bg-[#f5f6f7] dark:bg-[#0f1014] border-t border-[#C6C9CA]/70 dark:border-zinc-800">
             <Services />
           </div>
 
-          {/* 3. B2B Partner Program & 100% Náhradní plnění (Warm KORUS Tint) */}
-          <div className="bg-[#fdf3ef] dark:bg-[#1b1412] border-t-2 border-[#c93b0e]/35">
+          {/* 3. Basic B2B Product Assortment List (Pure White) */}
+          <div className="bg-white dark:bg-[#131318] border-t border-[#C6C9CA]/70 dark:border-zinc-800">
+            <ProductCatalogList />
+          </div>
+
+          {/* 4. B2B Partner Program & 100% Náhradní plnění (Mirage Light Steel Tint) */}
+          <div className="bg-[#eceef0] dark:bg-[#1a1b22] border-t-2 border-[#131318] dark:border-zinc-700">
             <Partners />
           </div>
 

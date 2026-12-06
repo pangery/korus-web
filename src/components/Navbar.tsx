@@ -48,9 +48,9 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   const primaryLinks = [
     { name: 'Služby', href: '#sluzby' },
+    { name: 'Sortiment', href: '#sortiment' },
     { name: 'Náhradní plnění', href: '#partneri' },
     { name: 'Odvětví', href: '#odvetvi' },
-    { name: 'Kvalita bez hranic', href: '#kvalita-bez-hranic' },
     { name: 'Kontakt', href: '#kontakt' },
   ];
 
@@ -78,7 +78,7 @@ export const Navbar: React.FC<NavbarProps> = ({
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
 
-    const sectionIds = ['sluzby', 'partneri', 'odvetvi', 'kvalita-bez-hranic', 'kontakt'];
+    const sectionIds = ['sluzby', 'sortiment', 'partneri', 'odvetvi', 'kontakt'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
