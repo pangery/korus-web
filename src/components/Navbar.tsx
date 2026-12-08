@@ -11,12 +11,15 @@ import {
   ChevronDown,
 } from './Icons';
 import { KorusLogo } from './KorusLogo';
+import type { SubpageId } from './SubpageView';
 
 interface NavbarProps {
   onOpenBrochure: () => void;
   onOpenSearch: () => void;
   theme: 'dark' | 'light';
   onToggleTheme: () => void;
+  activePage?: SubpageId | null;
+  onNavigatePage?: (page: SubpageId | null) => void;
 }
 
 const LANGUAGES = [
@@ -32,6 +35,8 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenSearch,
   theme,
   onToggleTheme,
+  activePage = null,
+  onNavigatePage,
 }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
@@ -46,18 +51,18 @@ export const Navbar: React.FC<NavbarProps> = ({
   const moreRef = useRef<HTMLDivElement>(null);
   const phoneRef = useRef<HTMLDivElement>(null);
 
-  const primaryLinks = [
-    { name: 'Služby', href: '#sluzby' },
-    { name: 'Sortiment', href: '#sortiment' },
-    { name: 'Náhradní plnění', href: '#partneri' },
-    { name: 'Odvětví', href: '#odvetvi' },
-    { name: 'Kontakt', href: '#kontakt' },
+  const primaryLinks: { name: string; href: string; page: SubpageId }[] = [
+    { name: 'Služby', href: '#/sluzby', page: 'sluzby' },
+    { name: 'Sortiment', href: '#/sortiment', page: 'sortiment' },
+    { name: 'Náhradní plnění', href: '#/nahradni-plneni', page: 'nahradni-plneni' },
+    { name: 'O nás', href: '#/o-nas', page: 'o-nas' },
+    { name: 'Kontakt', href: '#/kontakt', page: 'kontakt' },
   ];
 
-  const secondaryLinks = [
-    { name: 'Náhradní plnění (OZP)', desc: '100% náhradní plnění dle zák. č. 435/2004 Sb.', href: '#partneri' },
-    { name: 'O společnosti & ISO 9001', desc: '25 let tradice, EKO-KOM a 200+ partnerů', href: '#about' },
-    { name: 'Kariéra v KORUS', desc: 'Volná místa, benefity a firemní kultura', href: '#kariera' },
+  const secondaryLinks: { name: string; desc: string; href: string; page?: SubpageId }[] = [
+    { name: 'Náhradní plnění (OZP)', desc: '100% náhradní plnění dle zák. č. 435/2004 Sb.', href: '#/nahradni-plneni', page: 'nahradni-plneni' },
+    { name: 'O společnosti & ISO 9001', desc: '25 let tradice, EKO-KOM a 200+ partnerů', href: '#/o-nas', page: 'o-nas' },
+    { name: 'Kariéra v KORUS', desc: 'Volná místa, benefity a firemní kultura', href: '#/kariera', page: 'kariera' },
     { name: 'Časté dotazy (FAQ)', desc: 'B2B spolupráce, logistika a dodávky', href: '#faq' },
   ];
 
@@ -112,14 +117,36 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string,
+    page?: SubpageId
+  ) => {
     e.preventDefault();
     setMobileMenuOpen(false);
     setMoreDropdownOpen(false);
 
     if (href === '#' || href === '#top') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (onNavigatePage) onNavigatePage(null);
+      else window.scrollTo({ top: 0, behavior: 'smooth' });
       setActiveSection('');
+      return;
+    }
+
+    if (page && onNavigatePage) {
+      onNavigatePage(page);
+      return;
+    }
+
+    if (activePage && onNavigatePage) {
+      onNavigatePage(null);
+      setTimeout(() => {
+        const target = document.querySelector(href);
+        if (target) {
+          const top = target.getBoundingClientRect().top + window.scrollY - 88;
+          window.scrollTo({ top, behavior: 'smooth' });
+        }
+      }, 60);
       return;
     }
 
@@ -197,12 +224,12 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* Center Architectural Navigation */}
           <nav className="hidden lg:flex items-center gap-1.5 shrink-0">
             {primaryLinks.map((link) => {
-              const isActive = activeSection === link.href;
+              const isActive = activePage === link.page || (!activePage && activeSection === link.href);
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
+                  onClick={(e) => handleNavClick(e, link.href, link.page)}
                   className={`px-3.5 py-2.5 text-[13px] font-semibold uppercase tracking-wide transition-colors cursor-pointer border-b-2 ${
                     isActive
                       ? 'border-[#c93b0e] text-[#c93b0e] dark:text-[#dc4a1a]'
@@ -235,7 +262,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     <a
                       key={sec.name}
                       href={sec.href}
-                      onClick={(e) => handleNavClick(e, sec.href)}
+                      onClick={(e) => handleNavClick(e, sec.href, sec.page)}
                       className="flex flex-col px-3 py-2.5 rounded-xs hover:bg-gray-50 dark:hover:bg-zinc-800/70 text-gray-900 dark:text-zinc-100 transition-colors cursor-pointer"
                     >
                       <span className="text-xs font-semibold leading-tight">{sec.name}</span>
@@ -347,7 +374,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 key={link.name}
                 href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
+                onClick={(e) => handleNavClick(e, link.href, link.page)}
                 className="block px-3 py-2 text-xs font-semibold uppercase tracking-wide text-gray-800 dark:text-zinc-200 hover:bg-gray-100 dark:hover:bg-zinc-800"
               >
                 {link.name}

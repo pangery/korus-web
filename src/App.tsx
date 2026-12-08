@@ -15,12 +15,46 @@ import { KvalitaBezHranic } from './components/sections/KvalitaBezHranic';
 import { Career } from './components/sections/Career';
 import { Faq } from './components/sections/Faq';
 import { Contact } from './components/sections/Contact';
+import { SubpageView, type SubpageId } from './components/SubpageView';
+
+const VALID_PAGES: SubpageId[] = [
+  'sluzby',
+  'sortiment',
+  'nahradni-plneni',
+  'o-nas',
+  'kariera',
+  'kontakt',
+];
+
+const getPageFromHash = (): SubpageId | null => {
+  const clean = window.location.hash.replace(/^#\/?/, '');
+  return VALID_PAGES.includes(clean as SubpageId) ? (clean as SubpageId) : null;
+};
 
 export function App() {
   const [theme, setTheme] = useState<'dark' | 'light'>('light');
   const [isBrochureOpen, setIsBrochureOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [activePage, setActivePage] = useState<SubpageId | null>(() => getPageFromHash());
+
+  useEffect(() => {
+    const onHashChange = () => setActivePage(getPageFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const handleNavigatePage = (page: SubpageId | null) => {
+    if (page) {
+      window.location.hash = `#/${page}`;
+      setActivePage(page);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      window.history.pushState(null, '', window.location.pathname);
+      setActivePage(null);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setShowBackToTop(window.scrollY > 520);
@@ -72,9 +106,16 @@ export function App() {
         onOpenSearch={() => setIsSearchOpen(true)}
         theme={theme}
         onToggleTheme={toggleTheme}
+        activePage={activePage}
+        onNavigatePage={handleNavigatePage}
       />
 
-      <main className="relative">
+      {activePage ? (
+        <main className="relative">
+          <SubpageView page={activePage} onNavigate={handleNavigatePage} />
+        </main>
+      ) : (
+        <main className="relative">
         {/* Layer 0: Sticky Hero with subtle depth recede animation */}
         <section id="hero" className="sticky top-0 z-10 w-full bg-white dark:bg-[#171a21]">
           <Hero onOpenBrochure={() => setIsBrochureOpen(true)} />
@@ -133,6 +174,7 @@ export function App() {
           </div>
         </div>
       </main>
+      )}
 
       <Footer onOpenBrochure={() => setIsBrochureOpen(true)} />
 
